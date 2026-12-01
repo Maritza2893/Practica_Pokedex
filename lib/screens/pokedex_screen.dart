@@ -17,6 +17,7 @@ class _PokedexScreenState extends State<PokedexScreen> {
   void _buscar() {
     final texto = _controlador.text.trim();
     if (texto.isEmpty) return;
+
     setState(() {
       _futuroPokemon = obtenerPokemon(texto);
     });
@@ -109,12 +110,10 @@ class _PokedexScreenState extends State<PokedexScreen> {
         backgroundColor: const Color(0xFFC62828),
         foregroundColor: Colors.white,
       ),
-
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            // Encabezado de bienvenida
             const Text(
               'Descubre el mundo Pokémon',
               textAlign: TextAlign.center,
@@ -124,27 +123,19 @@ class _PokedexScreenState extends State<PokedexScreen> {
                 color: Color(0xFF263238),
               ),
             ),
-
             const SizedBox(height: 8),
-
             const Text(
               'Consulta la información de tu Pokémon favorito',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 14, color: Colors.grey),
             ),
-
             const SizedBox(height: 20),
             TextField(
               controller: _controlador,
               decoration: InputDecoration(
                 labelText: 'Nombre o número del Pokémon',
-
-                // Icono de búsqueda
                 prefixIcon: const Icon(Icons.search, color: Color(0xFFC62828)),
-
-                // Texto de ejemplo
                 hintText: 'Ejemplo: Pikachu o 25',
-
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
                 ),
@@ -152,6 +143,7 @@ class _PokedexScreenState extends State<PokedexScreen> {
               textInputAction: TextInputAction.search,
               onSubmitted: (_) => _buscar(),
             ),
+            const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
               height: 50,
@@ -171,6 +163,7 @@ class _PokedexScreenState extends State<PokedexScreen> {
                 ),
               ),
             ),
+            const SizedBox(height: 12),
             Expanded(
               child: _futuroPokemon == null
                   ? const Center(
@@ -270,6 +263,13 @@ class _PokedexScreenState extends State<PokedexScreen> {
                             ),
                           );
                         }
+
+                        if (!snapshot.hasData) {
+                          return const Center(
+                            child: Text('No se encontró información.'),
+                          );
+                        }
+
                         final pokemon = snapshot.data!;
 
                         return SingleChildScrollView(
